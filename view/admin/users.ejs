@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>จัดการผู้ใช้งาน | Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #f5f7fa;
+            font-family: "Noto Sans Thai", sans-serif;
+            display: flex;
+            min-height: 100vh;
+        }
+
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-container {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        th {
+            white-space: nowrap;
+        }
+
+        td {
+            vertical-align: middle;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 60px 0;
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: #f2f6ff;
+        }
+
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .btn-sm {
+            padding: 4px 10px;
+            font-size: 0.9rem;
+        }
+
+            h2 {
+      font-weight: 700;
+      color: #333;
+    }
+
+        @media (max-width: 768px) {
+
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            .btn-sm {
+                font-size: 0.75rem;
+                padding: 3px 8px;
+            }
+
+            .page-header h2 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-content">
+        <div class="container-fluid">
+             <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+                    <h2>👥 จัดการผู้ใช้งาน</h2>
+                </div>
+            <div class="page-header mb-4">
+
+               
+            </div>
+
+            <div class="table-container">
+                <table class="table table-hover align-middle" id="usersTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ชื่อ</th>
+                            <th>ชื่อผู้ใช้</th>
+                            <th>คณะ</th>
+                            <th>บทบาท</th>
+                            <th>สถานะ</th>
+                            <th>จัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="6" class="no-data">⏳ กำลังโหลดข้อมูล...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const apiUsers = '/user';
+
+        async function loadUsers() {
+            try {
+                const res = await fetch(apiUsers);
+                const users = await res.json();
+                const tbody = document.querySelector('#usersTable tbody');
+                tbody.innerHTML = '';
+
+                if (users.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" class="no-data"> ยังไม่มีผู้ใช้งานในระบบ</td></tr>`;
+                    return;
+                }
+
+                users.forEach(u => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+            <td><i class="bi bi-person-circle text-primary me-1"></i>${u.name}</td>
+            <td>${u.username}</td>
+            <td>${u.faculty || '-'}</td>
+            <td>
+              <select class="form-select form-select-sm w-auto" onchange="changeRole('${u._id}', this.value)">
+                <option value="user" ${u.role === 'user' ? 'selected' : ''}>ผู้ใช้</option>
+                <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>ผู้ดูแล</option>
+              </select>
+            </td>
+            <td>
+              <span class="badge bg-${u.isActive ? 'success' : 'secondary'}">${u.isActive ? 'ใช้งาน' : 'ปิดการใช้งาน'}</span>
+            </td>
+            <td class="text-nowrap">
+              <button class="btn btn-sm btn-warning" onclick="toggleActive('${u._id}')">
+                </i> เปลี่ยนสถานะ
+              </button>
+              <button  class="btn btn-sm btn-danger" onclick="deleteUser('${u._id}')">
+                <i class="bi bi-trash"></i> ลบ
+              </button>
+            </td>
+          `;
+                    tbody.appendChild(tr);
+                });
+            } catch {
+                document.querySelector('#usersTable tbody').innerHTML =
+                    `<tr><td colspan="6" class="no-data text-danger"> โหลดข้อมูลไม่สำเร็จ</td></tr>`;
+            }
+        }
+
+        async function changeRole(id, role) {
+            const res = await fetch(`/admin/users/role/${id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ role })
+            });
+            if (res.ok) loadUsers(); else alert(' ไม่สามารถเปลี่ยนบทบาทได้');
+        }
+
+        async function toggleActive(id) {
+            const res = await fetch(`/admin/users/toggle/${id}`, { method: 'POST' });
+            if (res.ok) loadUsers(); else alert(' ไม่สามารถเปลี่ยนสถานะได้');
+        }
+
+        async function deleteUser(id) {
+            if (!confirm('ต้องการลบผู้ใช้หรือไม่?')) return;
+            const res = await fetch(`/admin/users/delete/${id}`, { method: 'POST' });
+            if (res.ok) loadUsers(); else alert(' ไม่สามารถลบผู้ใช้ได้');
+        }
+
+        loadUsers();
+    </script>
+</body>
+
+</html>

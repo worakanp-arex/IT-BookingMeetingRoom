@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <title>สมัครสมาชิก | ระบบจองห้องประชุม วิทยาลัยการคอมพิวเตอร์</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #e0f2fe, #f1f5f9);
+      font-family: "Noto Sans Thai", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .register-box {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    .register-box h3 {
+      font-weight: 600;
+      color: #198754;
+    }
+
+    .btn-success {
+      background-color: #198754;
+      border: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .btn-success:hover {
+      background-color: #157347;
+      transform: translateY(-1px);
+    }
+
+    a {
+      color: #198754;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .logo {
+      width: 80px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="register-box text-center">
+    <img src="https://api.computing.kku.ac.th//storage/images/1663735797-CPlogo-final-01.png" alt="KKU Logo" class="logo">
+    <h3 class="mb-3">สมัครสมาชิก</h3>
+    <p class="text-muted mb-4">ระบบจองห้องประชุม วิทยาลัยการคอมพิวเตอร์</p>
+
+    <% if (error) { %>
+      <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+    <% if (success) { %>
+      <div class="alert alert-success"><%= success %></div>
+    <% } %>
+
+    <form method="POST" action="/auth/register">
+      <div class="mb-3 text-start">
+        <label class="form-label">ชื่อผู้ใช้ (เช่น รหัสนักศึกษา)</label>
+        <input type="text" class="form-control" name="username" required>
+      </div>
+
+      <div class="mb-3 text-start">
+        <label class="form-label">ชื่อ-นามสกุล</label>
+        <input type="text" class="form-control" name="name" required>
+      </div>
+
+      <div class="mb-3 text-start">
+        <label class="form-label">หลักสูตร</label>
+        <select class="form-select" name="faculty" required>
+          <option value="">-- เลือกหลักสูตร --</option>
+          <option value="วิทยาการคอมพิวเตอร์">วิทยาการคอมพิวเตอร์</option>
+          <option value="เทคโนโลยีสารสนเทศ">เทคโนโลยีสารสนเทศ</option>
+          <option value="ภูมิสารสนเทศศาสตร์">ภูมิสารสนเทศศาสตร์</option>
+          <option value="ปัญญาประดิษฐ์">ปัญญาประดิษฐ์</option>
+          <option value="ความมั่นคงปลอดภัยไซเบอร์">ความมั่นคงปลอดภัยไซเบอร์</option>
+        </select>
+      </div>
+
+      <div class="mb-3 text-start">
+        <label class="form-label">รหัสผ่าน</label>
+        <input type="password" class="form-control" name="password" required>
+      </div>
+
+      <div class="mb-3 text-start">
+        <label class="form-label">ยืนยันรหัสผ่าน</label>
+        <input type="password" class="form-control" name="confirmPassword" required>
+      </div>
+
+      <button type="submit" class="btn btn-success w-100 py-2">สมัครสมาชิก</button>
+
+      <p class="text-center mt-4 text-muted">
+        มีบัญชีแล้ว? <a href="/auth/login">เข้าสู่ระบบ</a>
+      </p>
+    </form>
+  </div>
+</body>
+
+</html>

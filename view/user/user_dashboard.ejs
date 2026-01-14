@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>แดชบอร์ดผู้ใช้</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: "Noto Sans Thai", sans-serif;
+           
+        }
+
+        .dashboard-container {
+            max-width: 80%;
+            margin: 0 auto;
+            padding: 2rem;
+            margin-top: -20px;
+
+        }
+
+        .card {
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn {
+            border-radius: 10px;
+        }
+ 
+    .carousel-item img {
+      border-radius: 16px;
+      object-fit: cover;
+      width: 100%;
+      height: 300px;
+    }
+
+    .carousel-caption {
+      background: rgba(0, 0, 0, 0.5);
+            border-radius: 0.75rem;
+      padding: 10px 20px;
+    }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <div id="adminCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://api.computing.kku.ac.th//storage/images/1663741436-bg(1920%C3%83%C2%97600px)(1).png"
+                        class="d-block w-100" alt="Meeting Room 1">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5></h5>
+                        <p></p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://scontent.fkkc4-1.fna.fbcdn.net/v/t39.30808-6/569690977_1341350871117832_4630453395878579596_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=HPiCN4aoDk4Q7kNvwFyR_yf&_nc_oc=AdmaegcenQWvnkVpJ55egq04ly0v79R50qjlE8nU230dEUtwEKH3D7u2g1zLAKfb31Y&_nc_zt=23&_nc_ht=scontent.fkkc4-1.fna&_nc_gid=ijTwHK_hFkMhPLEGmvkCzA&oh=00_AfcwnWKttamKVfNjAUDF_SXWOejasDD6T8eYH1Z99l97ig&oe=6907A4CB"
+                        class="d-block w-100" alt="Meeting Room 2">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>เสด็จสู่สวรรคาลัย</h5>
+                        <p>น้อมรำลึกถึงพระมหากรุณาธิคุณและร่วมถวายความอาลัย</p>
+
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://api.computing.kku.ac.th//storage/images/2025-1-3-1738037991-4.png"
+                        class="d-block w-100" alt="Meeting Room 3">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>จองห้องประชุม</h5>
+                        <p>วิทยาลัยการคอมพิวเตอร์</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#adminCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#adminCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+
+        <div class="card p-4 mb-4 text-center">
+            <h3 class="fw-bold mb-2">👋 ยินดีต้อนรับ, <%= user.name %>
+            </h3>
+            <p class="text-muted mb-3">นักศึกษาหลักสูตร <%= user.faculty || '-' %>
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <a href="/room/list" class="btn btn-primary px-4">🔎 ดูห้องที่เปิดให้จอง</a>
+                <a href="/booking/user/me" class="btn btn-outline-secondary px-4">📅 รายการจองของฉัน</a>
+            </div>
+        </div>
+
+        <div class="card p-4">
+            <h5 class="mb-3 fw-semibold"> รายการจองล่าสุดของคุณ</h5>
+            <% if (!bookings || bookings.length===0) { %>
+                <div class="text-center text-muted py-4">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4076/4076549.png" width="80" class="mb-3"
+                        alt="empty">
+                    <div>คุณยังไม่มีการจองในขณะนี้</div>
+                </div>
+                <% } else { %>
+                    <div class="list-group">
+                        <% bookings.forEach(function(b){ %>
+                            <a href="/booking/user/me"
+                                class="list-group-item list-group-item-action d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+                                <div>
+                                    <div class="fw-bold">
+                                        <%= b.title || 'ไม่มีหัวข้อ' %>
+                                    </div>
+                                    <div class="small text-muted">
+                                        ห้อง: <%= b.roomId?.roomName || '-' %>
+                                            — <%= new Date(b.startDate).toLocaleString('th-TH') %>
+                                    </div>
+                                </div>
+                                <div>
+                                    <% if (b.status==='Pending' ) { %>
+                                        <span class="badge bg-warning text-dark">⏳ รอดำเนินการ</span>
+                                        <% } else if (b.status==='Approved' ) { %>
+                                            <span class="badge bg-success">✅ อนุมัติแล้ว</span>
+                                            <% } else if (b.status==='Rejected' ) { %>
+                                                <span class="badge bg-danger">❌ ปฏิเสธ</span>
+                                                <% } else if (b.status==='Completed' ) { %>
+                                                    <span class="badge bg-secondary">📦 เสร็จสิ้น</span>
+                                                    <% } else { %>
+                                                        <span class="badge bg-light text-dark">
+                                                            <%= b.status %>
+                                                        </span>
+                                                        <% } %>
+                                </div>
+                            </a>
+                            <% }) %>
+                    </div>
+                    <div class="mt-3 text-center">
+                        <a href="/booking/user/me" class="btn btn-sm btn-outline-primary">ดูรายการทั้งหมด</a>
+                    </div>
+                    <% } %>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.toggle-btn');
+        toggleBtn?.addEventListener('click', () => {
+            sidebar.classList.toggle('show');
+        });
+
+
+    </script>
+</body>
+
+</html>

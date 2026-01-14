@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>แก้ไขห้องประชุม</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<style>
+    body {
+        font-family: "Noto Sans Thai", sans-serif;
+    }
+</style>
+
+<body class="bg-light">
+
+    <div class="container ">
+
+        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+            <h2> แก้ไขข้อมูลห้องประชุม</h2>
+        </div>
+
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form action="/room/<%= room._id %>?_method=PUT" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">ชื่อห้องประชุม</label>
+                        <input type="text" name="roomName" class="form-control" value="<%= room.roomName %>" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">สถานที่</label>
+                        <input type="text" name="location" class="form-control" value="<%= room.location %>" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">ความจุ (คน)</label>
+                        <input type="number" name="capacity" class="form-control" value="<%= room.capacity %>" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">อุปกรณ์ (คั่นด้วย ,)</label>
+                        <input type="text" name="equipment" class="form-control"
+                            value="<%= room.equipment.join(', ') %>">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">นโยบายห้องประชุม</label>
+                        <select name="policyId" class="form-select">
+                            <option value="">-- เลือกนโยบาย --</option>
+                            <% policies.forEach(policy=> { %>
+                                <option value="<%= policy._id %>" <%=room.policyId &&
+                                    room.policyId._id.toString()===policy._id.toString() ? 'selected' : '' %>>
+                                    <%= policy.title %>
+                                </option>
+                                <% }) %>
+                        </select>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="/admin/rooms" class="btn btn-secondary">ย้อนกลับ</a>
+                        <button type="submit" class="btn btn-primary">บันทึกการแก้ไข</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

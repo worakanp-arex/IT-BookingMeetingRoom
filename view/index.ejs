@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบจองห้องประชุม | วิทยาลัยการคอมพิวเตอร์</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            font-family: "Noto Sans Thai", sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .welcome-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 3rem 2.5rem;
+            max-width: 520px;
+            text-align: center;
+        }
+
+        .welcome-card img {
+            width: 100px;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-card h1 {
+            font-weight: 700;
+            color: #0d47a1;
+        }
+
+        .welcome-card p {
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .btn-login {
+            background-color:  #0d6efd;
+            color: white;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .btn-login:hover {
+            background-color:  #0d6efd;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        img {
+            max-width: 1000px;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="welcome-card">
+        <img src="https://api.computing.kku.ac.th//storage/images/1663735797-CPlogo-final-01.png" alt="Computer Icon">
+        <h1>ระบบจองห้องประชุม</h1>
+        <p class="mb-4">วิทยาลัยการคอมพิวเตอร์</p>
+
+        <p class="text-muted mb-4">
+            ยินดีต้อนรับเข้าสู่ระบบจองห้องประชุมออนไลน์<br>
+            กรุณาเข้าสู่ระบบเพื่อเริ่มต้นใช้งาน
+        </p>
+
+        <a href="/auth/login" class="btn btn-login btn-lg px-4">
+            <i class="bi bi-box-arrow-in-right me-2"></i> เข้าสู่ระบบ
+        </a>
+
+        <footer class="mt-5">
+            © 2025 วิทยาลัยการคอมพิวเตอร์ | Computer College
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
