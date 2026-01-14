@@ -9,7 +9,7 @@ const bookingSchema = new mongoose.Schema({
   endDate: { type: Date, required: true },
   participants: { type: Number, default: 0 },
   status: { type: String, enum: ['Pending','Approved','Rejected','Completed'], default: 'Pending' },
-// approverId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+//- approverId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
 
   adminNotes: { type: String }
 }, { timestamps: true });
